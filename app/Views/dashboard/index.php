@@ -3,29 +3,12 @@
 <?= $this->section('content') ?>
 
 <!-- Page Heading -->
-<div class="d-sm-flex align-items-center justify-content-between mb-4 no-print">
+<div class="d-sm-flex align-items-center justify-content-between mb-4">
     <h1 class="h3 mb-0 text-gray-800">Dashboard Utama</h1>
-    <?php if (session()->get('role') === 'admin') : ?>
-        <div class="d-flex gap-2">
-            <button onclick="window.print()" class="btn btn-sm btn-warning shadow-sm mr-2">
-                <i class="fas fa-print fa-sm text-white-50 mr-1"></i> Cetak / PDF
-            </button>
-            <a href="<?= base_url('dashboard/report') ?>" class="btn btn-sm btn-success shadow-sm">
-                <i class="fas fa-download fa-sm text-white-50 mr-1"></i> Unduh Excel (CSV)
-            </a>
-        </div>
-    <?php endif; ?>
-</div>
-
-<!-- Printable Header (hidden on screen) -->
-<div class="print-only text-center mb-4">
-    <h2>LAPORAN AKHIR HASIL PEROLEHAN SUARA E-VOTING</h2>
-    <p>Tanggal Cetak: <?= date('d F Y, H:i') ?></p>
-    <hr>
 </div>
 
 <!-- Status Pemilihan Banner -->
-<div class="alert alert-<?= $voting_status === 'active' ? 'success' : ($voting_status === 'pending' ? 'warning' : 'danger') ?> d-flex align-items-center justify-content-between shadow-sm mb-4 no-print" role="alert">
+<div class="alert alert-<?= $voting_status === 'active' ? 'success' : ($voting_status === 'pending' ? 'warning' : 'danger') ?> d-flex align-items-center justify-content-between shadow-sm mb-4" role="alert">
     <div>
         <strong>
             <?php if ($voting_status === 'active'): ?>
@@ -103,7 +86,7 @@
 </div>
 
 <!-- Admin Settings + SHA-256 Info Row -->
-<div class="row mb-4 no-print">
+<div class="row mb-4">
 
     <?php if (session()->get('role') === 'admin') : ?>
     <!-- Admin Settings Panel -->
@@ -188,8 +171,7 @@
 
     <?php if (!empty($vote_results)) : ?>
 
-    <!-- Chart Row (no-print) -->
-    <div class="row mb-4 no-print">
+    <div class="row mb-4">
         <!-- Bar Chart -->
         <div class="col-xl-8 col-lg-7 mb-4">
             <div class="card shadow">
@@ -277,21 +259,6 @@
     <?php endif; ?>
 
 <?php endif; ?>
-
-<style>
-    @keyframes pulse {
-        0%   { transform: scale(1); }
-        50%  { transform: scale(1.08); }
-        100% { transform: scale(1); }
-    }
-    @media print {
-        .no-print, #accordionSidebar, #topbar, footer.sticky-footer { display: none !important; }
-        #content-wrapper { margin-left: 0 !important; }
-        .card { box-shadow: none !important; border: 1px solid #ccc !important; }
-        .print-only { display: block !important; }
-        table th, table td { border: 1px solid #ddd !important; }
-    }
-</style>
 
 <?= $this->endSection() ?>
 

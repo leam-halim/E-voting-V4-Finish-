@@ -15,11 +15,6 @@ class Verify extends BaseController
             return redirect()->to('/auth');
         }
 
-        // Redirect unverified users to activation page
-        if (session()->get('role') === 'user' && session()->get('is_verified') == 0) {
-            return redirect()->to('/auth/activate');
-        }
-
         $candidateModel = new CandidateModel();
         $voteModel = new VoteModel();
 

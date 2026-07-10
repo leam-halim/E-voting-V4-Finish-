@@ -1,75 +1,97 @@
 # 🗳️ Sistem E-Voting - CodeIgniter 4
 
-Sistem E-Voting ini dirancang untuk mengelola dan memfasilitasi proses pemilihan umum secara digital dengan aman, transparan, dan berintegritas tinggi. Sistem ini memiliki mekanisme keamanan canggih seperti **Pengunci Waktu (Time-Lock)**, **Autentikasi & Aktivasi Token Pemilih**, serta **Verifikasi Integritas Data menggunakan Hashing SHA-256**.
+Sistem E-Voting ini dikembangkan sebagai aplikasi voting digital berbasis CodeIgniter 4 dengan fokus pada alur inti pemungutan suara, pengaturan jadwal, dan verifikasi integritas data. Aplikasi ini sudah disederhanakan agar lebih fokus pada fitur utama: autentikasi berbasis sesi, manajemen kandidat, pemungutan suara, pengaturan waktu pemungutan, serta pemeriksaan integritas data menggunakan hashing SHA-256.
 
-Untuk antarmuka dashboard admin dan pengguna, proyek ini menggunakan template **[SB Admin 2](https://startbootstrap.com/theme/sb-admin-2)** yang berbasis Bootstrap 4 untuk memberikan tampilan yang modern, responsif, dan premium.
-
----
-
-## 👥 Fitur Utama Berdasarkan Peran
-
-### 1. Peran: Admin (Manajemen & Validasi Sistem)
-Admin memiliki kendali penuh untuk mengelola jalannya pemilihan:
-*   **Autentikasi Aman:** Masuk ke panel kontrol admin.
-*   **Manajemen Kandidat (CRUD):** Menambah, mengubah, dan menghapus data pasangan calon (nama, visi-misi, foto) dengan enkripsi integritas SHA-256.
-*   **Manajemen Pemilih (DPT):**
-    *   Mendaftarkan pemilih baru dengan status awal **Belum Aktif**.
-    *   Pembuatan **Token PIN Aktivasi unik** secara otomatis (contoh: `VOTE-XXXXXX`).
-    *   Melakukan verifikasi akun pemilih secara manual.
-    *   Meregenerasi Token PIN baru jika pemilih kehilangan PIN mereka.
-*   **Pengaturan Jadwal Pemilihan (Time-Lock):** Mengatur waktu mulai dan berakhirnya pemilihan secara presisi.
-*   **Kontrol Publikasi Real-Time:** Opsi untuk menyembunyikan hasil perolehan suara dari pemilih selama proses voting berlangsung demi asas kerahasiaan.
-*   **Laporan Hasil Pemilihan:**
-    *   **Cetak / PDF:** Laporan hasil suara dengan tampilan cetak yang bersih dan rapi.
-    *   **Ekspor Excel (CSV):** Mengunduh rekapitulasi suara untuk audit data eksternal.
-
-### 2. Peran: User / Pemilih (Penyaluran Suara)
-Pemilih dapat memberikan suaranya dengan mudah dan terjamin kerahasiaannya:
-*   **Login & Aktivasi Akun:** Mengaktifkan akun menggunakan **Token PIN Aktivasi** dari Admin sebelum dapat memberikan suara.
-*   **Informasi Calon:** Membaca profil lengkap, visi, dan misi masing-masing kandidat.
-*   **Pencoblosan Tunggal (Voting):** Memberikan suara satu kali dengan konfirmasi berlapis untuk menghindari kesalahan.
-*   **Audit Digital SHA-256:** Setiap suara yang masuk dienkripsi bersama timestamp menghasilkan hash **SHA-256** unik sebagai bukti keabsahan suara.
-*   **Pantau Hasil:** Melihat hasil perolehan suara setelah pemilihan ditutup (atau saat dipublikasikan oleh Admin).
+Antarmuka aplikasi menggunakan template SB Admin 2 yang memberikan tampilan dashboard modern dan responsif.
 
 ---
 
-## 🔒 Fitur Keamanan (Digital Trust Sovereignty)
-1.  **SHA-256 Hashing:** Menjamin bahwa data kandidat dan suara tidak dapat dimanipulasi (*immutability*). Setiap perubahan data akan merusak integritas hash yang dapat dipantau di halaman **Verify Data**.
-2.  **State Protection:** Validasi ketat di sisi server untuk mencegah pengiriman suara ganda (*double voting*) atau bypass sebelum/setelah masa pemilihan.
+## ✅ Fitur yang Sudah Diimplementasikan
+
+### 1. Autentikasi dan Role-Based Access
+- Login untuk admin dan user melalui sesi aplikasi.
+- Akses fitur dibatasi berdasarkan role:
+  - Admin: dapat mengelola kandidat, mengelola user, mengatur jadwal voting, dan melihat halaman verifikasi integritas.
+  - User: dapat melihat daftar kandidat dan memberikan suara.
+
+### 2. Manajemen Kandidat
+- Admin dapat menambah, mengubah, dan menghapus data kandidat.
+- Setiap kandidat memiliki data nama, visi, misi, dan foto.
+- Data kandidat disimpan dengan hash SHA-256 untuk keperluan verifikasi integritas.
+
+### 3. Proses Voting
+- User dapat memberikan satu suara saja.
+- Sistem mencegah pemilih memberikan suara lebih dari satu kali.
+- Voting dibatasi berdasarkan jadwal yang diatur oleh admin.
+
+### 4. Pengaturan Jadwal Voting
+- Admin dapat mengatur waktu mulai dan waktu selesai pemungutan suara.
+- Sistem menampilkan status voting dalam bentuk:
+  - aktif
+  - pending
+  - ended
+
+### 5. Kontrol Tampilan Hasil
+- Admin dapat mengatur apakah hasil suara ditampilkan kepada user atau disembunyikan selama pemungutan berlangsung.
+
+### 6. Verifikasi Integritas Data
+- Aplikasi menyediakan halaman verifikasi untuk memeriksa keabsahan hash data kandidat dan data suara.
+- Hash dibuat menggunakan algoritma SHA-256.
+
+---
+
+## 🔒 Catatan Perubahan Fitur
+
+Beberapa fitur tambahan yang sebelumnya ada sudah disederhanakan dan tidak lagi dipakai dalam versi saat ini, di antaranya:
+- fitur aktivasi akun/token pemilih
+- fitur unduh laporan PDF/CSV/Excel
+- fitur cetak laporan
+
+Versi saat ini lebih fokus pada inti sistem e-voting dan integritas data.
+
+---
+
+## 🛠️ Teknologi yang Digunakan
+
+- PHP 8.1+
+- CodeIgniter 4
+- MySQL / MariaDB
+- Bootstrap 4 (SB Admin 2)
+- Composer
 
 ---
 
 ## ⚙️ Persyaratan Sistem
-Sebelum memulai instalasi, pastikan sistem Anda memenuhi persyaratan berikut:
-*   **PHP** versi `8.1` atau lebih tinggi.
-*   **Composer** terinstal di perangkat Anda.
-*   **MySQL / MariaDB** sebagai database engine.
-*   Ekstensi PHP berikut harus aktif:
-    *   `intl`
-    *   `mbstring`
-    *   `openssl` / `curl`
+
+Pastikan sistem Anda telah memenuhi kebutuhan berikut:
+- PHP versi 8.1 atau lebih tinggi
+- Composer terinstal
+- MySQL / MariaDB tersedia
+- Ekstensi PHP aktif:
+  - intl
+  - mbstring
+  - openssl
+  - curl
 
 ---
 
-## 🚀 Langkah-Langkah Instalasi & Implementasi
+## 🚀 Cara Menjalankan Aplikasi
 
-Ikuti langkah-langkah di bawah ini untuk menjalankan project di perangkat lokal Anda:
+### 1. Clone / unduh project
+Masukkan project ke direktori kerja lokal Anda.
 
-### 1. Clone atau Unduh Project
-Pastikan seluruh file project berada di direktori web server Anda (atau folder kerja lokal).
-
-### 2. Instalasi Dependensi via Composer
-Buka terminal pada direktori project Anda, lalu jalankan perintah berikut untuk mengunduh semua pustaka PHP yang diperlukan:
+### 2. Install dependency
 ```bash
 composer install
 ```
 
-### 3. Konfigurasi Environment (`.env`)
-Salin file konfigurasi `env` bawaan menjadi `.env`:
+### 3. Siapkan file environment
 ```bash
 cp env .env
 ```
-Buka file `.env` yang baru dibuat, lalu sesuaikan bagian konfigurasi database Anda. Contoh pengaturan default:
+Sesuaikan konfigurasi database pada file .env.
+
+Contoh konfigurasi dasar:
 ```env
 CI_ENVIRONMENT = development
 
@@ -78,50 +100,46 @@ app.baseURL = 'http://localhost:8080/'
 database.default.hostname = localhost
 database.default.database = e_voting_db
 database.default.username = root
-database.default.password = 
+database.default.password =
 database.default.DBDriver = MySQLi
 ```
 
-### 4. Membuat Database
-Buat database baru di server MySQL Anda dengan nama sesuai konfigurasi `.env` di atas, misalnya:
+### 4. Buat database
 ```sql
 CREATE DATABASE e_voting_db;
 ```
 
-### 5. Jalankan Migrasi Database
-Jalankan perintah Spark berikut untuk membuat semua tabel yang dibutuhkan di database secara otomatis:
+### 5. Jalankan migrasi dan seeder
 ```bash
 php spark migrate
-```
-
-### 6. Jalankan Database Seeder (Demo Data)
-Jalankan perintah berikut untuk mengisi data awal (seperti akun Admin dan User uji coba):
-```bash
 php spark db:seed MainSeeder
 ```
 
-### 7. Menjalankan Server Lokal
-Jalankan server bawaan CodeIgniter 4 menggunakan perintah:
+### 6. Jalankan server lokal
 ```bash
 php spark serve
 ```
-Setelah server berjalan, Anda dapat mengakses aplikasi di browser melalui URL:
-👉 **[http://localhost:8080](http://localhost:8080)**
+Akses aplikasi melalui:
+- http://localhost:8080
 
 ---
 
-## 🔐 Kredensial Uji Coba (Demo Accounts)
+## 🔐 Akun Demo
 
-Untuk mempermudah pengujian, Anda dapat masuk menggunakan akun default berikut setelah menjalankan database seeder:
+Setelah menjalankan seeder, Anda dapat login menggunakan akun berikut:
 
-| Peran | Username | Password | Keterangan |
-|---|---|---|---|
-| **Admin** | `admin` | `admin123` | Akses penuh ke Dashboard & Pengaturan |
-| **User (DPT)** | `user` | `user123` | Perlu diaktivasi dengan Token jika belum aktif |
+| Peran | Username | Password |
+|---|---|---|
+| Admin | admin | admin123 |
+| User | user | user123 |
 
 ---
 
-## 🎨 Kontribusi Template
-Sistem E-Voting ini menggunakan:
-*   **[SB Admin 2 Theme](https://startbootstrap.com/theme/sb-admin-2)** oleh Start Bootstrap.
-*   **Bootstrap 4** untuk framework styling.
+## 📌 Ringkasan Proyek
+
+Proyek ini merupakan implementasi sederhana namun fungsional dari sistem e-voting berbasis web yang menekankan:
+- keamanan akses berbasis role
+- keterbatasan waktu voting
+- pencegahan suara ganda
+- integritas data melalui hashing SHA-256
+- manajemen kandidat dan user

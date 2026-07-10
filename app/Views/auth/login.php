@@ -52,9 +52,9 @@
                         <!-- Right Login Form -->
                         <div class="col-lg-6">
                             <div class="p-5">
-                                <div class="text-center mb-4">
-                                    <h1 class="h4 text-gray-900 font-weight-bold">Selamat Datang!</h1>
-                                    <p class="text-muted small">Masuk ke akun E-Voting Anda</p>
+                                <div class="text-center mb-4"><br><br>
+                                    <h1 class="h2 text-gray-900 font-weight-bold">Selamat Datang!</h1>
+                                    <p class="text-muted small">Masuk ke akun E-Voting Anda</p><br><br>
                                 </div>
 
                                 <?php if (session()->getFlashdata('msg')) : ?>
@@ -100,11 +100,11 @@
 
                                 <hr>
 
-                                <div class="text-center p-3 rounded" style="background:#f8f9fc; font-size:0.82rem; color:#858796;">
+                                <!-- <div class="text-center p-3 rounded" style="background:#f8f9fc; font-size:0.82rem; color:#858796;">
                                     <strong>Demo Akun:</strong><br>
                                     Admin: <code>admin</code> / <code>admin123</code><br>
                                     User: <code>user</code> / <code>user123</code>
-                                </div>
+                                </div> -->
 
                             </div>
                         </div>

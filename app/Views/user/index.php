@@ -42,9 +42,7 @@
                     <tr>
                         <th width="5%">No</th>
                         <th>Username</th>
-                        <th width="12%">Role</th>
-                        <th width="18%">Status Akun</th>
-                        <th width="20%">Token Aktivasi</th>
+                        <th width="18%">Role</th>
                         <th width="22%">Aksi</th>
                     </tr>
                 </thead>
@@ -65,59 +63,10 @@
                                 </span>
                             </td>
                             <td class="align-middle">
-                                <?php if ($u['role'] === 'admin'): ?>
-                                    <span class="badge badge-success px-2 py-1">
-                                        <i class="fas fa-check mr-1"></i> Aktif (Sistem)
-                                    </span>
-                                <?php else: ?>
-                                    <?php if (isset($u['is_verified']) && $u['is_verified'] == 1): ?>
-                                        <span class="badge badge-success px-2 py-1">
-                                            <i class="fas fa-check mr-1"></i> Aktif / Terverifikasi
-                                        </span>
-                                    <?php else: ?>
-                                        <span class="badge badge-danger px-2 py-1">
-                                            <i class="fas fa-times mr-1"></i> Belum Aktif
-                                        </span>
-                                    <?php endif; ?>
-                                <?php endif; ?>
-                            </td>
-                            <td class="align-middle">
-                                <?php if ($u['role'] === 'user'): ?>
-                                    <?php if (!empty($u['token'])): ?>
-                                        <div class="d-flex align-items-center">
-                                            <code class="bg-light px-2 py-1 rounded font-weight-bold text-primary mr-2" style="font-size:0.85rem;">
-                                                <?= esc($u['token']) ?>
-                                            </code>
-                                            <a href="<?= base_url('user/token/' . $u['id']) ?>"
-                                               class="btn btn-warning btn-sm"
-                                               onclick="return confirm('Regenerasi token akan menonaktifkan akun sampai diaktivasi ulang. Lanjutkan?');"
-                                               title="Regenerasi Token PIN">
-                                                <i class="fas fa-sync-alt fa-xs"></i>
-                                            </a>
-                                        </div>
-                                    <?php else: ?>
-                                        <a href="<?= base_url('user/token/' . $u['id']) ?>" class="btn btn-primary btn-sm">
-                                            <i class="fas fa-key fa-sm mr-1"></i> Generate Token
-                                        </a>
-                                    <?php endif; ?>
-                                <?php else: ?>
-                                    <span class="text-muted">—</span>
-                                <?php endif; ?>
-                            </td>
-                            <td class="align-middle">
                                 <div class="d-flex flex-wrap gap-1" style="gap:4px;">
                                     <a href="<?= base_url('user/edit/' . $u['id']) ?>" class="btn btn-warning btn-sm mr-1 mb-1">
                                         <i class="fas fa-edit fa-sm"></i> Edit
                                     </a>
-
-                                    <?php if ($u['role'] === 'user' && isset($u['is_verified']) && $u['is_verified'] == 0): ?>
-                                        <a href="<?= base_url('user/verify/' . $u['id']) ?>"
-                                           class="btn btn-success btn-sm mr-1 mb-1"
-                                           onclick="return confirm('Verifikasi manual akun <?= esc($u['username']) ?> tanpa token?');">
-                                            <i class="fas fa-check-circle fa-sm"></i> Verifikasi
-                                        </a>
-                                    <?php endif; ?>
-
                                     <?php if ($u['id'] != session()->get('id')): ?>
                                         <a href="<?= base_url('user/delete/' . $u['id']) ?>"
                                            class="btn btn-danger btn-sm mb-1"

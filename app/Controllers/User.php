@@ -68,18 +68,14 @@ class User extends BaseController
         }
 
         $role = $this->request->getVar('role');
-        $isVerified = ($role === 'admin') ? 1 : 0;
-        $token = ($role === 'user') ? 'VOTE-' . strtoupper(bin2hex(random_bytes(3))) : null;
 
         $this->userModel->save([
-            'username'    => $this->request->getVar('username'),
-            'password'    => password_hash($this->request->getVar('password'), PASSWORD_DEFAULT),
-            'role'        => $role,
-            'is_verified' => $isVerified,
-            'token'       => $token,
+            'username' => $this->request->getVar('username'),
+            'password' => password_hash($this->request->getVar('password'), PASSWORD_DEFAULT),
+            'role'     => $role,
         ]);
 
-        session()->setFlashdata('pesan', 'User berhasil ditambahkan.' . ($token ? ' Token aktivasi: ' . $token : ''));
+        session()->setFlashdata('pesan', 'User berhasil ditambahkan.');
         return redirect()->to('/user');
     }
 
@@ -150,37 +146,4 @@ class User extends BaseController
         return redirect()->to('/user');
     }
 
-    public function verifyAccount($id)
-    {
-        if (session()->get('role') !== 'admin') {
-            return redirect()->to('/dashboard');
-        }
-
-        $user = $this->userModel->find($id);
-        if ($user) {
-            $this->userModel->update($id, ['is_verified' => 1]);
-            session()->setFlashdata('pesan', 'Akun ' . esc($user['username']) . ' berhasil diverifikasi.');
-        }
-
-        return redirect()->to('/user');
-    }
-
-    public function generateToken($id)
-    {
-        if (session()->get('role') !== 'admin') {
-            return redirect()->to('/dashboard');
-        }
-
-        $user = $this->userModel->find($id);
-        if ($user) {
-            $newToken = 'VOTE-' . strtoupper(bin2hex(random_bytes(3)));
-            $this->userModel->update($id, [
-                'token' => $newToken,
-                'is_verified' => 0
-            ]);
-            session()->setFlashdata('pesan', 'Token aktivasi baru berhasil dibuat untuk ' . esc($user['username']) . ': ' . $newToken);
-        }
-
-        return redirect()->to('/user');
-    }
 }

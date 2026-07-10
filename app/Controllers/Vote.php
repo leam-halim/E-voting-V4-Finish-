@@ -20,11 +20,6 @@ class Vote extends BaseController
         $voteModel      = new VoteModel();
         $settingModel   = new SettingModel();
 
-        // Enforce account verification
-        if (session()->get('is_verified') == 0) {
-            return redirect()->to('/auth/activate');
-        }
-
         // Get scheduling settings
         $votingStart = $settingModel->getVal('voting_start', '');
         $votingEnd   = $settingModel->getVal('voting_end', '');
@@ -69,11 +64,6 @@ class Vote extends BaseController
     {
         if (session()->get('role') !== 'user') {
             return redirect()->to('/dashboard');
-        }
-
-        // Enforce account verification
-        if (session()->get('is_verified') == 0) {
-            return redirect()->to('/auth/activate');
         }
 
         $settingModel = new SettingModel();

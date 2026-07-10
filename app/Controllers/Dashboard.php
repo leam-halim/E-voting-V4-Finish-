@@ -17,11 +17,6 @@ class Dashboard extends BaseController
             return redirect()->to('/auth');
         }
 
-        // Redirect unverified users to activation page
-        if (session()->get('role') === 'user' && session()->get('is_verified') == 0) {
-            return redirect()->to('/auth/activate');
-        }
-
         $userModel      = new UserModel();
         $candidateModel = new CandidateModel();
         $voteModel      = new VoteModel();
@@ -107,41 +102,4 @@ class Dashboard extends BaseController
         return redirect()->to('/dashboard');
     }
 
-    public function downloadReport()
-    {
-        if (session()->get('role') !== 'admin') {
-            return redirect()->to('/dashboard');
-        }
-
-        $db = \Config\Database::connect();
-        $voteResults = $db->table('votes')
-            ->select('candidates.name, COUNT(votes.id) as total')
-            ->join('candidates', 'candidates.id = votes.candidate_id')
-            ->groupBy('votes.candidate_id')
-            ->orderBy('total', 'DESC')
-            ->get()
-            ->getResultArray();
-
-        // Generate CSV file
-        header('Content-Type: text/csv; charset=utf-8');
-        header('Content-Disposition: attachment; filename=Laporan_Hasil_E-Voting_' . date('Ymd_His') . '.csv');
-        
-        $output = fopen('php://output', 'w');
-        
-        // Add UTF-8 BOM for Excel compatibility
-        fprintf($output, chr(0xEF).chr(0xBB).chr(0xBF));
-        
-        fputcsv($output, ['LAPORAN HASIL AKHIR PEMUNGUTAN SUARA E-VOTING']);
-        fputcsv($output, ['Tanggal Cetak:', date('d M Y H:i:s')]);
-        fputcsv($output, []);
-        fputcsv($output, ['Peringkat', 'Nama Kandidat / Paslon', 'Jumlah Suara']);
-        
-        $rank = 1;
-        foreach ($voteResults as $row) {
-            fputcsv($output, [$rank++, $row['name'], $row['total']]);
-        }
-        
-        fclose($output);
-        exit();
-    }
 }

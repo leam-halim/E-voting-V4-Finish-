@@ -22,14 +22,6 @@
         code { word-break: break-all; white-space: pre-wrap; }
         /* Pagination spacing */
         .pagination { margin-top: 1rem; }
-        /* Print utilities */
-        @media print {
-            .no-print, #accordionSidebar, #topbar { display: none !important; }
-            #content-wrapper { margin-left: 0 !important; }
-            .card { box-shadow: none !important; border: 1px solid #ccc !important; }
-            .print-only { display: block !important; }
-        }
-        .print-only { display: none; }
         /* Fix for sticky-top topbar inside content-wrapper */
         #content-wrapper { overflow-x: visible !important; }
     </style>
